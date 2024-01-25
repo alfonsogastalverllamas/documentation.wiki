@@ -55,6 +55,7 @@ winget install Schniz.fnm
 
 ```bash
 fnm install 20.11.0
+fnm install 18.18.1
 ```
 
 4. Lista las versiones:
@@ -62,6 +63,7 @@ fnm install 20.11.0
 ```bash
 C:\Users\Fonso>fnm list
 * v20.11.0 default
+* v18.18.1 default
 * system
 ```
 
@@ -70,7 +72,7 @@ C:\Users\Fonso>fnm list
 Una sola vez
 
 ```
-fnm use 20.11.0
+fnm use 18.18.1
 ```
 
 Por defecto
@@ -78,6 +80,9 @@ Por defecto
 ```bash
 fnm alias 20.11.0 default
 ```
+
+
+## Ejecutar Node desde linea de comandos
 
 ## Instalar un entorno de desarrollo --> Visual Studio
 
