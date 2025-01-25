@@ -5,6 +5,7 @@
 It is a Ubuntu (64 bit) VM. When you initiate it will deliver to a user login where you have to pass the user and the password:
 
 **User**: npgw
+
 **Password**: npgw
 
 Once you have entered you are logged into the Graphical User Interface of Ubuntu:
