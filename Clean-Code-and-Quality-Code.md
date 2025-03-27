@@ -378,3 +378,66 @@ def handle(user):
 def send_welcome_email(user: User):
     ...
 ```
+
+***
+
+# 🛠️ Quality Code: Código de Calidad
+
+**Quality Code** va más allá de que el código se vea limpio: asegura que funcione correctamente, sea seguro, mantenible, escalable y probado. Es un conjunto de prácticas que garantizan que el software no solo sea entendible, sino también confiable y robusto.
+
+---
+
+## ✅ ¿Por qué es importante escribir código de calidad?
+
+| Beneficio                  | Explicación                                                                 |
+|----------------------------|-----------------------------------------------------------------------------|
+| 🔒 **Mayor seguridad**      | Previene vulnerabilidades desde el código mismo.                          |
+| 🧪 **Mejor testabilidad**   | Código bien diseñado se puede probar fácilmente y con precisión.           |
+| 🔄 **Facilidad de mantenimiento** | Facilita aplicar cambios, correcciones o mejoras.                    |
+| 🚀 **Mejor rendimiento**    | Mejores prácticas conducen a ejecución más eficiente.                     |
+| 🤝 **Colaboración efectiva**| Cualquier miembro del equipo puede entenderlo y trabajar sobre él.        |
+| 💼 **Calidad profesional**  | Refleja buenas prácticas de ingeniería, no solo funcionalidad.            |
+
+---
+
+## 🧱 Componentes Clave del Quality Code
+
+| Componente                | Descripción                                                                 |
+|---------------------------|------------------------------------------------------------------------------|
+| **Legibilidad**           | Claridad en estructuras, nombres, comentarios útiles.                        |
+| **Modularidad**           | Código dividido en partes reutilizables y separadas.                         |
+| **Reusabilidad**          | Evita duplicación, promueve componentes compartidos.                         |
+| **Testabilidad**          | Fácil de escribir pruebas unitarias, de integración y end-to-end.            |
+| **Seguridad**             | Validación de entradas, manejo de errores, protección contra inyecciones.    |
+| **Rendimiento**           | Código optimizado sin sacrificar claridad.                                   |
+| **Escalabilidad**         | Preparado para crecer en usuarios, datos o lógica sin reescrituras.          |
+| **Documentación mínima útil** | Explica solo lo que no puede inferirse del código directamente.       |
+
+---
+
+## 🔍 Ejemplo de Quality Code
+
+### ❌ Código funcional pero no de calidad:
+
+```python
+def login(u, p):
+    if u == "admin" and p == "1234":
+        return True
+    return False
+```
+
+### ✅ Código de calidad:
+
+```python
+def is_valid_credentials(username: str, password: str) -> bool:
+    # Nunca se deben hardcodear credenciales
+    if not username or not password:
+        raise ValueError("Credenciales incompletas")
+    return authenticate_user(username, password)
+
+def authenticate_user(username: str, password: str) -> bool:
+    # Validación real contra una base de datos segura
+    return user_repo.check_password(username, password)
+```
+
+
