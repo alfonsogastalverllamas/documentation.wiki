@@ -546,15 +546,6 @@ def get_usernames():
 ```
 
 
-def register_user(email: str, repo, mailer):
-    if not is_valid_email(email):
-        raise ValueError("Invalid email")
-    repo.save(email)
-    mailer.send(email, "Welcome!")
-```
-
-
-
 # 🧼 Guía Práctica de Quality Code
 
 ---
