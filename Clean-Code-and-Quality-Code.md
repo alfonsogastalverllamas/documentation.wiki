@@ -1,4 +1,4 @@
-
+![ChatGPT Image 27 mar 2025, 12_55_15](https://github.hpe.com/cms-oss-gp/telenor_som_rom/assets/6229/fbc62341-cd3d-41aa-8fd6-a22927bc62a0)
 
 # 🧼 Clean Code
 
