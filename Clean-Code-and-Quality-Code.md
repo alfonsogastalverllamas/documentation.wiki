@@ -173,3 +173,206 @@ def register_user(email: str):
         print("Email válido")
 
 ```
+
+## ---
+
+## 6️⃣ Manejo de errores limpio vs código frágil
+
+### ❌ Dirty Code
+
+```python
+def divide(a, b):
+    return a / b  # ¡peligroso si b es 0!
+```
+
+### ✅ Clean Code
+
+```python
+def divide(a: float, b: float) -> float:
+    if b == 0:
+        raise ValueError("No se puede dividir por cero")
+    return a / b
+```
+
+
+## 7️⃣ Clases cohesionadas vs mal estructuradas
+
+### ❌ Dirty Code
+
+```python
+class User:
+    def __init__(self, name):
+        self.name = name
+
+    def send_email(self, message):
+        # lógica para enviar email
+        pass
+
+    def save_to_database(self):
+        # lógica para guardar en DB
+        pass
+```
+
+### ✅ Clean Code
+
+```python
+class User:
+    def __init__(self, name):
+        self.name = name
+
+class UserRepository:
+    def save(self, user: User):
+        # lógica para guardar en DB
+        pass
+
+class EmailService:
+    def send_email(self, user: User, message: str):
+        # lógica para enviar email
+        pass
+```
+
+
+## 8️⃣ Constantes mágicas vs valores explícitos
+
+### ❌ Dirty Code
+
+```python
+def calculate_area(radius):
+    return 3.14159 * radius * radius
+```
+
+### ✅ Clean Code
+
+```python
+PI = 3.14159
+
+def calculate_area(radius: float) -> float:
+    return PI * radius * radius
+```
+
+
+## 9️⃣ Estilo y formato consistente
+
+### ❌ Dirty Code
+
+```python
+def sum ( a , b ) :
+ return a+b
+```
+
+### ✅ Clean Code
+
+```python
+def sum(a: int, b: int) -> int:
+    return a + b
+```
+
+
+## 🔟 Validaciones defensivas
+
+### ❌ Dirty Code
+
+```python
+def process(user):
+    print(user.name.upper())
+```
+
+### ✅ Clean Code
+
+```python
+def process(user):
+    if not user or not user.name:
+        raise ValueError("Usuario inválido")
+    print(user.name.upper())
+```
+
+
+***
+
+# 🧼 Guía Práctica de Clean Code
+
+---
+
+## ✅ Buenas Prácticas de Clean Code
+
+| Práctica                            | Descripción                                                                 |
+|-------------------------------------|-----------------------------------------------------------------------------|
+| **Escribe funciones pequeñas**      | Idealmente no más de 15-20 líneas, con una sola responsabilidad.           |
+| **Usa nombres descriptivos**        | Nombres que expliquen el "qué" y el "por qué", no solo el "cómo".          |
+| **Aplica el principio SRP**         | Cada clase/módulo debe tener una única razón para cambiar.                 |
+| **Evita comentarios innecesarios**  | El mejor comentario es un buen nombre.                                     |
+| **Refactoriza frecuentemente**      | Pequeños ajustes continuos mantienen el código sano.                       |
+| **Haz que el código hable por sí solo** | Que se entienda sin tener que adivinar.                                 |
+| **Mantén funciones puras cuando sea posible** | Sin efectos colaterales ni dependencias ocultas.                      |
+| **Sigue un estilo consistente**     | Usa linters o formateadores automáticos.                                   |
+| **Evita la duplicación (DRY)**      | Extrae lógica repetida a funciones reutilizables.                          |
+| **Diseña para ser probado (testable)** | Código desacoplado y predecible facilita las pruebas.                   |
+
+---
+
+## 📋 Checklist rápida de Clean Code
+
+- [ ] ¿Los nombres de variables y funciones son autoexplicativos?
+- [ ] ¿Las funciones tienen una única responsabilidad?
+- [ ] ¿El código evita duplicación?
+- [ ] ¿El flujo de control es claro y directo (sin anidaciones profundas)?
+- [ ] ¿El código está bien formateado (espaciado, indentación)?
+- [ ] ¿Se están usando constantes en lugar de valores mágicos?
+- [ ] ¿Hay validaciones y manejo de errores adecuados?
+- [ ] ¿Hay separación de capas/responsabilidades (UI, lógica, datos)?
+- [ ] ¿Hay pruebas para los casos importantes?
+- [ ] ¿Puedes entender el propósito del archivo en 1 minuto?
+
+---
+
+## 🛠️ Refactorización segura
+
+**Refactorizar** es mejorar el diseño interno del código sin cambiar su comportamiento externo. Para hacerlo de forma segura:
+
+### 1. ✅ Usa pruebas como red de seguridad
+- Asegúrate de tener tests antes de comenzar.
+- Refactoriza en pequeños pasos.
+- Ejecuta tests constantemente.
+
+### 2. 📌 Refactorizaciones comunes
+
+| Cambio                        | Motivo                                                              |
+|------------------------------|---------------------------------------------------------------------|
+| Extraer función              | Cuando hay bloques repetidos o lógicos dentro de una función        |
+| Renombrar variable/función   | Para mejorar comprensión del código                                 |
+| Reubicar responsabilidad     | Mover lógica a otra clase o módulo donde pertenezca mejor           |
+| Dividir función grande       | Si hace múltiples cosas, divídela por responsabilidades              |
+| Encapsular condicionales     | Extrae `if`/`else` complejos en funciones con nombres descriptivos   |
+
+### 3. 🧪 Tips de seguridad
+
+- Cambia solo una cosa a la vez.
+- Usa control de versiones (git) para retroceder si algo falla.
+- Si no entiendes algo, **no lo toques aún**: primero escribe tests que lo cubran.
+
+---
+
+## 🏷️ Naming Conventions (Convenciones de nombres)
+
+| Elemento         | Convención               | Ejemplo                            |
+|------------------|---------------------------|-------------------------------------|
+| Variables        | `snake_case`              | `user_name`, `total_price`         |
+| Funciones        | `snake_case`              | `get_user_data()`, `send_email()`  |
+| Clases           | `PascalCase`              | `UserService`, `EmailClient`       |
+| Constantes       | `UPPER_CASE`              | `MAX_RETRIES`, `PI`                |
+| Módulos/archivos | `snake_case.py`           | `user_service.py`, `config.py`     |
+| Tests            | `test_<function>()`       | `test_calculate_discount()`        |
+| Booleanos        | Verbos + condición        | `is_valid`, `has_items`, `should_update` |
+
+### ✨ Tip extra:
+> Usa **nombres que expliquen la intención**, no la implementación.
+
+```python
+# ❌ Malo
+def handle(user):
+    ...
+
+# ✅ Bueno
+def send_welcome_email(user: User):
+    ...
+```
