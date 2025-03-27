@@ -2,7 +2,6 @@
 
 ***
 
-![Quailityinfo](https://i.imgur.com/TGAK7DE.png)
 
 ***
 
