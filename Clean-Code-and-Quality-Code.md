@@ -1,5 +1,4 @@
-
-![ChatGPT Image 27 mar 2025, 12_55_15](https://github.com/user-attachments/assets/b276fa74-5499-4228-8d5e-ccf17a202ae9)
+![infography](https://i.imgur.com/l1rxQW5.png)
 
 # 🧼 Clean Code
 
