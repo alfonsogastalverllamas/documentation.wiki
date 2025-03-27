@@ -440,4 +440,191 @@ def authenticate_user(username: str, password: str) -> bool:
     return user_repo.check_password(username, password)
 ```
 
+---
+
+# 📌 Ejemplos específicos de Quality Code
+
+---
+
+## 🔐 Ejemplo 1: Seguridad
+
+### ❌ Inseguro: susceptible a inyección SQL
+
+```python
+def get_user(email):
+    query = f"SELECT * FROM users WHERE email = '{email}'"
+    db.execute(query)
+```
+### ✅ Seguro: evita inyecciones
+
+```python
+def get_user(email: str):
+    query = "SELECT * FROM users WHERE email = %s"
+    db.execute(query, (email,))
+```
+
+## 🧪 Ejemplo 2: Testabilidad
+
+### ❌ Difícil de testear (función con lógica y efectos colaterales)
+
+```python
+def register_user(email):
+    if "@" not in email:
+        raise ValueError("Invalid email")
+    db.save(email)
+    send_email(email, "Welcome!")
+```
+### ✅ Fácil de testear (separación de responsabilidades)
+
+```python
+def is_valid_email(email: str) -> bool:
+    return "@" in email
+
+def register_user(email: str, repo, mailer):
+    if not is_valid_email(email):
+        raise ValueError("Invalid email")
+    repo.save(email)
+    mailer.send(email, "Welcome!")
+```
+
+## 🧱 Ejemplo 3: Modularidad
+
+### ❌ Acoplamiento fuerte
+
+```python
+class Order:
+    def complete_order(self, user, payment):
+        print("Validating payment")
+        print("Saving to database")
+        print("Sending confirmation")
+```
+### ✅ Código modular
+
+```python
+class OrderService:
+    def __init__(self, payment_service, order_repo, notification_service):
+        self.payment_service = payment_service
+        self.order_repo = order_repo
+        self.notification_service = notification_service
+
+    def complete_order(self, order, user):
+        self.payment_service.validate(order)
+        self.order_repo.save(order)
+        self.notification_service.send(user, "Order confirmed")
+```
+
+## 📈 Ejemplo 4: Escalabilidad
+
+### ❌ No escalable (mal manejo de datos)
+
+```python
+def get_all_users():
+    return db.query("SELECT * FROM users")
+```
+### ✅ Fácil de testear (separación de responsabilidades)
+
+```python
+def get_users(page: int, page_size: int = 50):
+    offset = (page - 1) * page_size
+    return db.query("SELECT * FROM users LIMIT %s OFFSET %s", (page_size, offset))
+```
+
+## 🚀 Ejemplo 5: Rendimiento
+
+### ❌ Ineficiente
+
+```python
+def get_usernames():
+    users = db.query("SELECT * FROM users")
+    return [user['name'] for user in users]
+```
+### ✅ Fácil de testear (separación de responsabilidades)
+
+```python
+def get_usernames():
+    return db.query("SELECT name FROM users")
+```
+
+
+def register_user(email: str, repo, mailer):
+    if not is_valid_email(email):
+        raise ValueError("Invalid email")
+    repo.save(email)
+    mailer.send(email, "Welcome!")
+```
+
+
+
+# 🧼 Guía Práctica de Quality Code
+
+---
+## ✅ Buenas Prácticas de Quality Code
+
+Escribir código de calidad no solo se trata de que funcione, sino de que sea **seguro, mantenible, escalable y confiable**. A continuación, algunas de las mejores prácticas para garantizarlo:
+
+---
+
+### 🔐 Seguridad
+- Valida todas las entradas del usuario.
+- Usa consultas parametrizadas (evita SQL injection).
+- Maneja errores con excepciones controladas, no con mensajes genéricos.
+- Evita exponer información sensible (contraseñas, tokens, errores internos).
+
+---
+
+### 🧪 Testabilidad
+- Escribe funciones puras (sin efectos secundarios) cuando sea posible.
+- Usa inyección de dependencias para facilitar el uso de mocks.
+- Divide lógica compleja en partes pequeñas y testeables.
+- Escribe pruebas automatizadas: unitarias, de integración y E2E.
+
+---
+
+### 🧱 Modularidad
+- Aplica el principio SRP (Single Responsibility Principle).
+- Divide el sistema en componentes con interfaces bien definidas.
+- Reutiliza módulos donde tenga sentido (no repitas código).
+- Evita acoplamiento fuerte entre clases o servicios.
+
+---
+
+### 📈 Escalabilidad
+- Usa paginación y límites al trabajar con grandes volúmenes de datos.
+- Diseña para que nuevos casos de uso puedan añadirse sin romper lo existente.
+- Piensa en términos de servicios reutilizables y desacoplados.
+- No optimices prematuramente, pero deja espacio para crecer.
+
+---
+
+### 🚀 Rendimiento
+- Consulta solo los datos necesarios (no `SELECT *` innecesarios).
+- Minimiza el uso de recursos (memoria, CPU, red).
+- Usa estructuras de datos adecuadas para cada caso.
+- Mide y perfila antes de optimizar.
+
+---
+
+### 🧼 Legibilidad y Mantenimiento
+- Usa nombres descriptivos para funciones, variables y clases.
+- Refactoriza regularmente para mejorar claridad y simplicidad.
+- Sigue convenciones de código del equipo/proyecto.
+- Mantén el código y los comentarios sincronizados.
+
+---
+
+## 📋 Checklist de Quality Code
+
+- [ ] ¿El código es fácil de leer y entender?
+- [ ] ¿Las funciones y clases tienen una única responsabilidad?
+- [ ] ¿Se evita la duplicación innecesaria (DRY)?
+- [ ] ¿Se validan entradas y se manejan errores de forma segura?
+- [ ] ¿El código es fácilmente testeable (unit, integration, E2E)?
+- [ ] ¿Tiene un diseño modular y reutilizable?
+- [ ] ¿Cumple estándares de seguridad (inyecciones, validaciones, errores)?
+- [ ] ¿Tiene buen rendimiento para el caso de uso esperado?
+- [ ] ¿Está preparado para escalar en lógica o datos?
+- [ ] ¿Está documentado lo justo y necesario (no más, no menos)?
+- [ ] ¿Es consistente con el estilo y convenciones del equipo?
+
+---
 
