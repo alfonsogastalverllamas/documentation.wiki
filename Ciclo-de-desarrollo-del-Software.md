@@ -675,3 +675,194 @@ jobs:
 
 ---
 
+
+# 🚀 6. Despliegue (Deployment)
+
+## ¿Qué significa?
+
+El despliegue es el proceso de **liberar el software desarrollado a un entorno en el que los usuarios puedan interactuar con él**, típicamente un entorno de producción. Puede incluir desde subir un sitio web hasta desplegar microservicios en la nube.
+
+---
+
+## 🧭 Tipos de entornos
+
+- **Desarrollo (dev)**: Usado por desarrolladores para probar localmente.
+- **Testing / QA**: Ambiente para pruebas funcionales y de calidad.
+- **Staging**: Réplica del entorno de producción para validaciones finales.
+- **Producción (prod)**: Entorno real donde los usuarios acceden al software.
+
+---
+
+## 📦 Estrategias de despliegue
+
+### 🔹 Manual
+- Realizado por operadores, generalmente con scripts o pasos documentados.
+- Propenso a errores y no escalable.
+
+### 🔹 Automatizado (Recomendado)
+- Usando pipelines CI/CD para automatizar el proceso.
+- Reproducible, seguro y más rápido.
+
+### 🔹 Despliegue continuo (CD - Continuous Deployment)
+- Todo cambio aprobado pasa automáticamente a producción tras pasar pruebas.
+
+### 🔹 Entrega continua (Continuous Delivery)
+- Cambios se integran y están listos para ser desplegados, pero se hace manualmente.
+
+---
+
+## 🌀 Estrategias de despliegue avanzadas
+
+### 🔸 Rolling Deployment
+- Se actualiza una parte del sistema a la vez, sin tiempos de inactividad.
+
+### 🔸 Blue/Green Deployment
+- Dos entornos activos (blue y green); uno sirve tráfico mientras el otro recibe la nueva versión.
+- Permite revertir fácilmente en caso de fallo.
+
+### 🔸 Canary Release
+- Se lanza la nueva versión solo a un pequeño grupo de usuarios antes de expandir.
+
+### 🔸 Feature Flags
+- Permiten activar o desactivar funcionalidades sin hacer un nuevo despliegue.
+- Útil para probar en producción sin riesgo.
+
+---
+
+## ☁️ Plataformas y tecnologías comunes
+
+### 🔹 Contenedores y orquestación
+- **Docker**: Empaquetado del software en contenedores.
+- **Docker Compose**: Multi-contenedores en desarrollo.
+- **Kubernetes**: Orquestación de contenedores, escalabilidad, alta disponibilidad.
+
+### 🔹 Cloud providers
+- **AWS**: EC2, ECS, EKS, Lambda, S3
+- **Azure**: App Services, Azure Kubernetes Service (AKS)
+- **Google Cloud**: Cloud Run, GKE, App Engine
+
+### 🔹 Serverless
+- Despliegue de funciones sin gestionar servidores.
+- Ej: AWS Lambda, Google Cloud Functions, Azure Functions.
+
+### 🔹 Plataformas de hosting modernas
+- **Vercel**, **Netlify**: Para frontend y APIs ligeras (Jamstack).
+- **Render**, **Fly.io**, **Heroku**: PaaS amigables para pequeños equipos y prototipos.
+
+---
+
+## 🔧 Herramientas de automatización y pipelines
+
+| Herramienta       | Tipo               | Ideal para                       |
+|-------------------|--------------------|----------------------------------|
+| **Jenkins**        | CI/CD tradicional  | Flujos personalizados, entornos corporativos |
+| **GitHub Actions** | CI/CD Git-native   | Proyectos open source o integrados con GitHub |
+| **GitLab CI/CD**   | Integrado en GitLab| DevOps completo en un solo lugar |
+| **CircleCI**       | CI/CD moderno      | Equipos ágiles, pipelines rápidos |
+| **ArgoCD**         | GitOps (K8s)       | Deploys automáticos en Kubernetes |
+| **FluxCD**         | GitOps (K8s)       | Integración continua vía Git con K8s |
+
+---
+
+## 🧪 Buenas prácticas en despliegue
+
+- Automatizar todo el pipeline (CI + CD).
+- Usar infraestructura como código (IaC) con herramientas como **Terraform** o **Pulumi**.
+- Realizar despliegues en horarios de bajo tráfico.
+- Monitorear métricas de sistema post-despliegue.
+- Tener mecanismos de rollback claros.
+
+> 🔁 *Desplegar no debería ser un evento, sino una rutina automatizada y segura.*
+
+---
+
+## 🔍 Ejemplo de pipeline básico de despliegue continuo
+
+1. `git push` al repositorio.
+2. GitHub Actions ejecuta:
+   - Linter
+   - Pruebas unitarias
+   - Build del artefacto
+   - Deploy automático a producción (Docker + Kubernetes)
+3. Notificación en Slack o Teams.
+4. Monitoreo activo tras despliegue.
+
+> ☁️ *La modernización del despliegue mejora la entrega de valor y reduce riesgos operativos.*
+
+# 🔧 7. Mantenimiento (Maintenance)
+
+## ¿Qué significa?
+
+El mantenimiento es la fase posterior al despliegue, donde se **asegura la operatividad, estabilidad y evolución del software** a lo largo del tiempo. Es una etapa continua que puede durar años, mucho más que el desarrollo inicial.
+
+---
+
+## 🛠️ Tipos de mantenimiento
+
+### 🔹 Mantenimiento correctivo
+- Solución de errores detectados en producción.
+- Puede incluir hotfixes, parches o cambios en lógica.
+
+### 🔹 Mantenimiento adaptativo
+- Cambios necesarios para adaptar el software a nuevos entornos, versiones de sistemas operativos, navegadores, etc.
+
+### 🔹 Mantenimiento perfectivo
+- Mejoras funcionales, refactorizaciones, optimizaciones de rendimiento.
+- Cambios sugeridos por feedback de usuarios o evolución del negocio.
+
+### 🔹 Mantenimiento preventivo
+- Acciones que reducen el riesgo de futuros errores: limpieza de código, actualización de dependencias, pruebas de regresión, etc.
+
+---
+
+## 🧰 Herramientas y estrategias comunes
+
+### 🔸 Monitoreo y observabilidad
+- **Logs**: Captura de eventos clave de la aplicación.
+  - Herramientas: Logstash, Fluentd, Papertrail.
+- **Métricas**: Rendimiento, uso de recursos, tiempos de respuesta.
+  - Herramientas: Prometheus, Grafana, Datadog, New Relic.
+- **Alertas**: Notificaciones automáticas ante fallos.
+  - Herramientas: Grafana, PagerDuty, Opsgenie.
+
+### 🔸 Gestión de errores y trazabilidad
+- Captura automática de excepciones y errores en tiempo real.
+  - Herramientas: Sentry, Rollbar, Raygun, Bugsnag.
+
+### 🔸 Actualización de dependencias
+- Automatización de revisión de librerías desactualizadas o vulnerables.
+  - Herramientas: Dependabot (GitHub), Renovate, Snyk.
+
+### 🔸 Documentación técnica continua
+- Mantener actualizados diagramas, endpoints, decisiones técnicas.
+- Herramientas: Confluence, Notion, Swagger/OpenAPI.
+
+---
+
+## 🧪 Testing post-despliegue
+
+- Pruebas de regresión automatizadas para detectar roturas al modificar código existente.
+- Pruebas periódicas de seguridad (penetration testing, análisis estático).
+- Validación continua de rendimiento y estabilidad.
+
+---
+
+## 👥 Soporte al usuario y feedback
+
+- Sistema de tickets para registrar y atender problemas (Jira Service Desk, Zendesk, Freshdesk).
+- Canales de retroalimentación para mejorar el producto (encuestas, reviews, foros).
+- Análisis de uso para priorizar futuras mejoras (Hotjar, Mixpanel, Google Analytics).
+
+---
+
+## 💡 Buenas prácticas de mantenimiento
+
+- **Automatizar tareas repetitivas** (scripts, bots, cron jobs).
+- **Refactorizar regularmente** para mantener el código limpio.
+- **Evitar la deuda técnica**: no postergar arreglos importantes.
+- **Planificar mantenimientos programados** y comunicarlos a los usuarios.
+- **Auditorías y revisiones periódicas** de seguridad y arquitectura.
+
+---
+
+> 🔄 *El mantenimiento no es un costo extra, es una inversión para que el software siga generando valor a lo largo del tiempo.*
