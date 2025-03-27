@@ -440,6 +440,95 @@ Proceso en el cual cada cambio de código es integrado automáticamente y verifi
 > ⚡ *CI/CD convierte el desarrollo en un proceso fluido y confiable desde el commit hasta el despliegue final.*
 
 
+# 🧪 5. Pruebas (Testing)
+
+## ¿Qué significa?
+
+La fase de pruebas busca **verificar y validar** que el software funciona correctamente, cumple con los requisitos especificados y no presenta errores. Es una etapa crítica para garantizar la calidad, estabilidad y seguridad del producto antes (y después) de su despliegue.
+
+---
+
+## 🧰 Tipos de pruebas
+
+### 🔹 Pruebas unitarias (Unit Testing)
+Prueban pequeñas unidades del código, como funciones o métodos, de forma aislada.
+
+**Objetivo**: Validar que cada componente individual funcione como se espera.
+
+### 🔹 Pruebas de integración
+Verifican que diferentes módulos o servicios funcionen correctamente cuando se combinan.
+
+**Ejemplo**: Un controlador que recibe datos de un formulario y los guarda en la base de datos.
+
+### 🔹 Pruebas funcionales
+Evalúan si las funcionalidades del sistema cumplen los requisitos definidos.
+
+**Ejemplo**: Probar que un usuario puede registrarse correctamente.
+
+### 🔹 Pruebas de aceptación (UAT)
+Realizadas por usuarios finales o clientes. Validan si el sistema satisface sus necesidades.
+
+### 🔹 Pruebas de regresión
+Aseguran que nuevos cambios no rompen funcionalidades ya existentes.
+
+### 🔹 Pruebas de rendimiento (Performance/Load Testing)
+Evalúan la estabilidad y velocidad del sistema bajo distintas cargas.
+
+### 🔹 Pruebas automatizadas vs manuales
+- **Automatizadas**: Se ejecutan con scripts (rápidas, repetibles).
+- **Manuales**: Ejecutadas por testers humanos (útiles para UI y pruebas exploratorias).
+
+---
+
+## 🧪 Herramientas y frameworks de testing
+
+### Python
+- `unittest` (estándar)
+- `pytest` (flexible y potente)
+- `tox`, `coverage` para pruebas múltiples y cobertura de código
+
+### Java
+- `JUnit` (estándar)
+- `Mockito` (mocking para pruebas de integración)
+- `TestNG`, `AssertJ`
+
+### JavaScript / Node.js
+- `Jest` (todo en uno, rápido)
+- `Mocha` + `Chai`
+- `Cypress`, `Playwright` (E2E)
+
+### C# / .NET
+- `xUnit`, `NUnit`, `MSTest`
+- `SpecFlow` (BDD estilo Gherkin)
+- `Selenium` para pruebas UI
+
+### Go
+- Paquete `testing` integrado
+- `testify`, `ginkgo`, `mockery`
+
+---
+
+## 📋 Convenciones y buenas prácticas
+
+- **AAA (Arrange, Act, Assert)**: estructura común de pruebas.
+- **Cobertura de pruebas**: Mide qué porcentaje del código ha sido probado.
+- **Test pyramid**: Favorecer más pruebas unitarias que E2E (más rápidas y específicas).
+- **Naming claro**: Los nombres de las pruebas deben expresar qué están verificando.
+- **Evitar pruebas frágiles**: Aquellas que fallan por cambios triviales o externos.
+
+> ✅ *Una buena estrategia de testing reduce errores en producción y aumenta la confianza del equipo.*
+
+---
+
+## 🧪 Integración con CI/CD
+
+- Automatizar la ejecución de pruebas como parte del pipeline.
+- Bloquear despliegues si fallan las pruebas críticas.
+- Ejecutar pruebas en múltiples entornos o versiones.
+
+> 🚦 *Testing es un pilar clave de la entrega continua y del desarrollo profesional de software.*
+
+
 ## 📋 Convenciones y buenas prácticas en testing
 
 Las pruebas no solo deben existir, sino que deben seguir buenas prácticas para ser útiles, mantenibles y escalables.
